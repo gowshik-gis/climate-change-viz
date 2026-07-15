@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Climate Change Impact Visualization</title>
+    <link href="https://unpkg.com/maplibre-gl@3.3.1/dist/maplibre-gl.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Global Climate Scenario Modeling</h1>
+        <p>Interactive visualization of temperature anomalies under IPCC RCP Scenarios</p>
+    </header>
+
+    <div class="controls">
+        <div class="control-group">
+            <label for="scenario-select">Emission Scenario:</label>
+            <select id="scenario-select">
+                <option value="rcp26">RCP 2.6 (Mitigation)</option>
+                <option value="rcp45" selected>RCP 4.5 (Moderate)</option>
+                <option value="rcp85">RCP 8.5 (High Emissions)</option>
+            </select>
+        </div>
+        <div class="control-group">
+            <label for="year-slider">Year: <span id="year-display">2050</span></label>
+            <input type="range" id="year-slider" min="2020" max="2100" value="2050" step="5">
+        </div>
+        <button id="play-btn">▶ Play Timeline</button>
+    </div>
+
+    <main class="dashboard">
+        <section class="map-container">
+            <div id="map"></div>
+            <div class="legend">
+                <h4>Temperature Anomaly (°C)</h4>
+                <div class="legend-scale">
+                    <div class="legend-bar"></div>
+                    <div class="legend-labels">
+                        <span>0°C</span>
+                        <span>2°C</span>
+                        <span>4°C</span>
+                        <span>6°C</span>
+                        <span>8°C+</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="chart-container">
+            <h3>Time Series Projection</h3>
+            <p class="chart-subtitle">Click anywhere on the map to view local projections</p>
+            <div id="chart"></div>
+        </section>
+    </main>
+
+    <script src="https://unpkg.com/maplibre-gl@3.3.1/dist/maplibre-gl.js"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="./js/charts.js"></script>
+    <script src="./js/map.js"></script>
+    <script src="./js/app.js"></script>
+</body>
+</html>
